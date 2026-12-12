@@ -1,0 +1,53 @@
+source_path,task,proposed_modules,reuse_decision,scope
+01_scripts/cross_movie_registration_pilot.py,5,registration.local;registration.validation;io.timestamps;segmentation,extract array kernels; inject dataset and paths rather than shared globals,planned; not ported in Task 12A
+01_scripts/cross_movie_trackability_audit.py,5,tracking.identity;review;qc.raw,extract appearance and tissue-assisted linking; keep review input immutable,planned; not ported in Task 12A
+01_scripts/CrossMovieTrackMateDetection.java,5,detection.log;io.fiji,"parameterize movie axes, radius and response",planned; not ported in Task 12A
+01_scripts/evaluate_uc01_pilot.py,2,registration.local;registration.validation;io.timestamps;segmentation,extract array kernels; inject dataset and paths rather than shared globals,planned; not ported in Task 12A
+01_scripts/export_uc01_full_series.py,3,visualization;io.images;reporting,replace fixed paths and external executable discovery,planned; not ported in Task 12A
+01_scripts/InspectOirTemporalQuality.java,1A,io.metadata;io.images;qc.raw,port headless reader and pixel/timestamp validation,planned; not ported in Task 12A
+01_scripts/reproduce_uc01_pilot.py,3,provenance;benchmarks,port fixtures and versioned equivalence checks,planned; not ported in Task 12A
+01_scripts/summarize_cross_movie_feasibility.py,5,batch;metrics;morphology;reporting;visualization,separate analysis aggregation from plotting and dataset-specific orchestration,planned; not ported in Task 12A
+01_scripts/summarize_uc01_trackability.py,4,batch;metrics;morphology;reporting;visualization,separate analysis aggregation from plotting and dataset-specific orchestration,planned; not ported in Task 12A
+01_scripts/uc01_candidate_migration_validation.py,6,uncertainty;displacement;metrics;morphology,"preserve lag matching, held-out sensitivity and candidate eligibility",planned; not ported in Task 12A
+01_scripts/uc01_empirical_motion_error.py,5,uncertainty;displacement;metrics;morphology,"preserve lag matching, held-out sensitivity and candidate eligibility",planned; not ported in Task 12A
+01_scripts/uc01_full_registration.py,3,registration.local;registration.validation;io.timestamps;segmentation,extract array kernels; inject dataset and paths rather than shared globals,planned; not ported in Task 12A
+01_scripts/uc01_manual_trajectory_review.py,4,tracking.identity;review;qc.raw,extract appearance and tissue-assisted linking; keep review input immutable,planned; not ported in Task 12A
+01_scripts/uc01_motion_pilot.py,2,registration.local;registration.validation;io.timestamps;segmentation,extract array kernels; inject dataset and paths rather than shared globals,planned; not ported in Task 12A
+01_scripts/uc01_trackability_audit.py,4,tracking.identity;review;qc.raw,extract appearance and tissue-assisted linking; keep review input immutable,planned; not ported in Task 12A
+01_scripts/uc01_trackability_prepare.py,4,tracking.identity;review;qc.raw,extract appearance and tissue-assisted linking; keep review input immutable,planned; not ported in Task 12A
+01_scripts/Uc01MemoryPreferencesFactory.java,4,io.fiji;provenance,reuse in-memory Java preferences adapter,planned; not ported in Task 12A
+01_scripts/Uc01TrackMateDetection.java,4,detection.log;io.fiji,"parameterize movie axes, radius and response",planned; not ported in Task 12A
+01_scripts/ValidateOir.java,1A,io.metadata;io.images;qc.raw,port headless reader and pixel/timestamp validation,planned; not ported in Task 12A
+01_scripts/verify_uc01_pilot_pixels.py,2,provenance;benchmarks,port fixtures and versioned equivalence checks,planned; not ported in Task 12A
+09_figures/Workflow_slides/make_workflow_figures.py,7/presentation,visualization;io.images;reporting,replace fixed paths and external executable discovery,planned; not ported in Task 12A
+11_reports/final_archive/archive_uc01_examples.py,7/presentation,visualization;io.images;reporting,replace fixed paths and external executable discovery,planned; not ported in Task 12A
+11_reports/final_archive/verify_archive.py,7/presentation,visualization;io.images;reporting,replace fixed paths and external executable discovery,planned; not ported in Task 12A
+_tmp/OirMetadata.java,0,io.metadata;io.images;qc.raw,port headless reader and pixel/timestamp validation,planned; not ported in Task 12A
+_tmp/task3_contract_check.py,3,provenance;benchmarks,port fixtures and versioned equivalence checks,planned; not ported in Task 12A
+_tmp/verify_task3_delivery.py,3,provenance;benchmarks,port fixtures and versioned equivalence checks,planned; not ported in Task 12A
+Eos_Enumeration_9A/enumerate_tracks.py,9A,tracking.identity;review;qc.raw,extract appearance and tissue-assisted linking; keep review input immutable,planned; not ported in Task 12A
+Eos_Enumeration_9A/EnumerateNativeCH2.java,9A,detection.log;io.fiji,"parameterize movie axes, radius and response",planned; not ported in Task 12A
+Eos_Enumeration_9A/make_review.py,9A,tracking.identity;review;qc.raw,extract appearance and tissue-assisted linking; keep review input immutable,planned; not ported in Task 12A
+Eos_Enumeration_9A/reproduce_9A.ps1,9A,batch;provenance,retain as archived reference; replace execution with POSIX/SLURM,planned; not ported in Task 12A
+Eos_Enumeration_9A/summarize_enumeration.py,9A,batch;metrics;morphology;reporting;visualization,separate analysis aggregation from plotting and dataset-specific orchestration,planned; not ported in Task 12A
+Eos_Motility_9B/annotate_9b.py,9B,review;reporting,preserve adjudication as separate evidence,planned; not ported in Task 12A
+Eos_Motility_9B/cellcentric_9b.py,9B,registration.local;registration.validation;io.timestamps;segmentation,extract array kernels; inject dataset and paths rather than shared globals,planned; not ported in Task 12A
+Eos_Motility_9B/plot_9b_drift.py,9B,visualization;io.images;reporting,replace fixed paths and external executable discovery,planned; not ported in Task 12A
+Eos_Motility_9B/readout_9b.py,9B,provenance;benchmarks,port fixtures and versioned equivalence checks,planned; not ported in Task 12A
+Eos_Motility_9B/render_9b_fixed_view.py,9B,visualization;io.images;reporting,replace fixed paths and external executable discovery,planned; not ported in Task 12A
+Eos_Motility_9B/reproduce_9b.ps1,9B,batch;provenance,retain as archived reference; replace execution with POSIX/SLURM,planned; not ported in Task 12A
+Eos_Motility_9B/review_9b_flags.py,9B,uncertainty;displacement;metrics;morphology,"preserve lag matching, held-out sensitivity and candidate eligibility",planned; not ported in Task 12A
+Eos_Motility_9B/summarize_9b.py,9B,batch;metrics;morphology;reporting;visualization,separate analysis aggregation from plotting and dataset-specific orchestration,planned; not ported in Task 12A
+Eos_Motility_9B/verify_9b.py,9B,provenance;benchmarks,port fixtures and versioned equivalence checks,planned; not ported in Task 12A
+Motility_Analysis_v2/analyze_uc01.py,8,batch;metrics;morphology;reporting;visualization,separate analysis aggregation from plotting and dataset-specific orchestration,planned; not ported in Task 12A
+Motility_Analysis_v2/final_checks.py,8,uncertainty;displacement;metrics;morphology,"preserve lag matching, held-out sensitivity and candidate eligibility",planned; not ported in Task 12A
+Motility_Analysis_v2/review_candidates.py,8,tracking.identity;review;qc.raw,extract appearance and tissue-assisted linking; keep review input immutable,planned; not ported in Task 12A
+Motility_Analysis_v3_CellCentric/cellcentric.py,9,registration.local;registration.validation;io.timestamps;segmentation,extract array kernels; inject dataset and paths rather than shared globals,planned; not ported in Task 12A
+Motility_Analysis_v3_CellCentric/verify_and_render_example.py,9,visualization;io.images;reporting,replace fixed paths and external executable discovery,planned; not ported in Task 12A
+Task10_Eos_Motility/candidate_summary.py,10,review;reporting,preserve adjudication as separate evidence,planned; not ported in Task 12A
+Task10_Eos_Motility/render_task10.py,10,visualization;io.images;reporting,replace fixed paths and external executable discovery,planned; not ported in Task 12A
+Task10_Eos_Motility/summarize_task10.py,10,batch;metrics;morphology;reporting;visualization,separate analysis aggregation from plotting and dataset-specific orchestration,planned; not ported in Task 12A
+Task10_Eos_Motility/verify_task10.py,10,provenance;benchmarks,port fixtures and versioned equivalence checks,planned; not ported in Task 12A
+Task11_Eos_All33/combine_task11.py,11,batch;metrics;morphology;reporting;visualization,separate analysis aggregation from plotting and dataset-specific orchestration,planned; not ported in Task 12A
+Task11_Eos_All33/extend_task11.py,11,registration.local;registration.validation;io.timestamps;segmentation,extract array kernels; inject dataset and paths rather than shared globals,planned; not ported in Task 12A
+Task11_Eos_All33/verify_task11.py,11,provenance;benchmarks,port fixtures and versioned equivalence checks,planned; not ported in Task 12A

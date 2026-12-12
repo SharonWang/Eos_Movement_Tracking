@@ -1,0 +1,8 @@
+# Example only. Confirm stored zero-based channel indices before use.
+input: movie.ome.tif
+output: analysis_out
+movie_id: example-01
+channels:
+  cell: 0
+  tissue: 1
+  confirmed: false

@@ -1,0 +1,10 @@
+include CHANGELOG.md environment.yml
+recursive-include docs *.md *.csv
+recursive-include configs *.yaml
+recursive-include java *.md
+recursive-include R *.md
+recursive-include notebooks *.md
+recursive-include benchmarks *.md
+recursive-include examples *.md
+recursive-include scripts *.py
+global-exclude *.oir *.tif *.tiff *.mp4 *.npy *.npz *.pyc

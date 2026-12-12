@@ -1,0 +1,20 @@
+# Task 12A assessment
+
+The initial package skeleton is ready for source review. It includes configuration schema enforcement for the scaffold, initial CLI discovery, package metadata, and the proposed conda-forge environment. The full analysis engine and Linux release are outside Task 12A.
+
+## Inventory findings and port decisions
+
+- Inventory covers 52 authored Python, Java and PowerShell sources from Tasks 0–11, including retained audit utilities. Installed-runtime files and generated media are outside the source inventory. The mapping tracks source path, task, candidate module, code symbols, dependencies and portability concerns. Table documentation was extracted read-only from 36 archived CSV headers. [Source inventory](SOURCE_CODE_INVENTORY.csv) · [Port map](SCRIPT_TO_MODULE_MAPPING.csv) · [Verbatim CSV headers](ARCHIVED_CSV_HEADERS.md)
+- Reuse the Java Bio-Formats read/round-trip and TrackMate LoG contracts after parameterizing movie dimensions, stored channel index, cutoffs and native frame range. Java launcher and preferences settings vary by Fiji distribution. Replace PowerShell launchers and explicit drive paths with configured paths and POSIX/SLURM adapters. Validate headless classpath and legacy initialization with the selected JARs.
+- Native Olympus timestamps and terminal frame checks currently depend on observed frame tokens, payload layout and channel GUID assumptions. Extract them behind a versioned reader adapter with tests against OIR and OME metadata. Require valid per-frame timing where velocity is claimed. A nominal interval is not a replacement for an acquisition clock.
+- Extract masked patch matching and fit kernels. Current array code commonly assumes 640 × 640 pixels, fixed 14/19 px exclusions, dataset-specific crop anchors, and UC01 reference resets. Parameterize geometry and treat archived thresholds as explicit validated microscope-preset defaults. Keep same-site held-out comparisons and test grid scaling on other calibrations before claiming equivalence.
+- Preserve archival visual decisions as inputs. Candidate IDs, hand-chosen adjudications, co-visibility anchors, focus/dropout flags, and summaries defined by named tracks need dataset-specific review/configuration. The new software cannot recover these automatically just by changing filenames.
+- Uncertainty calibration in the archive depends on start blocks, available landmarks, contiguous identity/reference support and disjoint control counts. Sparse local controls should produce quantitative ineligibility. Diagnostic apparent motion stays separate from biological confirmation. These are scientific behavior contracts.
+- Path-based motility, persistence, turning, arrest or random-walk claims were largely withheld in the archive. General eligibility-aware computations and model evaluation are new functionality. They require dedicated tests and simulation/replication design before release. A productized generic segmentation implementation was not present in the archive. The archived connected footprints are geometry and intensity proxies.
+- Rendering can reuse affine composition and frozen-reference display logic. Filename constants, FFmpeg paths, display text and dataset-specific panels need adapters. R figure generation and repeatable Linux batch scheduling are planned new components.
+
+The [architecture](PACKAGE_ARCHITECTURE.md), [data contract](CSV_SCHEMA_SPECIFICATION.md) and [regression plan](REGRESSION_TEST_PLAN.md) provide the implementation handoff. Next port import, metadata and timestamps, then detection and review. Compare those outputs against the archive before proceeding to registration, uncertainty, and reporting. The first validated release target remains 0.1.0.
+
+## Verification performed in Task 12A
+
+The scaffold commands, configuration tests, source distribution and wheel were exercised under the existing Windows CPython 3.13.18 environment. This does not replay any scientific benchmark or validate Linux. The wheel and source distribution are local development artifacts. No dependency solve or installation was performed.

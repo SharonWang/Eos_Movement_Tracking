@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "eosmotility"
+version = "0.1.0.dev0"
+description = "Reproducible analysis of immune-cell live imaging"
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = ["PyYAML>=6"]
+
+[project.scripts]
+eosmotility = "eosmotility.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+eosmotility = ["example.yaml"]

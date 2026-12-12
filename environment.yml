@@ -1,0 +1,31 @@
+name: eosmotility
+channels:
+  - conda-forge
+  - nodefaults
+dependencies:
+  - python=3.13
+  - numpy
+  - scipy
+  - pandas
+  - opencv
+  - scikit-image
+  - tifffile
+  - imagecodecs
+  - matplotlib
+  - ffmpeg
+  - openjdk=21
+  - pyyaml
+  - jupyterlab
+  - pytest
+  - build
+  - setuptools>=77
+  - wheel
+  - pip
+  - r-base
+  - r-ggplot2
+  - r-patchwork
+  - r-cowplot
+  - r-dplyr
+  - r-tidyr
+  - r-readr
+  - r-svglite

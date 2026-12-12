@@ -1,0 +1,227 @@
+# Archived CSV headers
+
+Headers reproduced verbatim in source order. No rows or input paths from the data fields are exported.
+
+## Inputs and metadata
+
+### `02_metadata/input_file_manifest.csv`
+
+```text
+movie_id,path,bytes,modified_utc,sha256,region,exists,series_count,size_x,size_y,size_z,size_c,size_t,dimension_order,pixel_type,channel_names,metadata_read,pixel_import
+```
+
+### `02_metadata/pixel_import_validation.csv`
+
+```text
+movie_id,oir_xyzct,hyperstack_xyzct,ome_tiff_xyzct,oir_order,ome_tiff_order,oir_type,oir_significant_bits,hyperstack_bits,ome_tiff_type,oir_x_um,oir_y_um,oir_z_um,oir_t_s,ome_x_um,ome_y_um,ome_z_um,ome_t_s,hyperstack_x_um,hyperstack_y_um,hyperstack_z_um,hyperstack_t_s,hyperstack_virtual,ome_order_match,channel_names_match,all_pixels_match,planes_compared,first_middle_last_intensity_match,ome_tiff_bytes,ome_significant_bits,plane_metadata_records,delta_t_records,plane_position_z_records,plane_metadata_matches,temporary_export
+```
+
+### `02_metadata/channel_identity_assessment.csv`
+
+```text
+movie_id,ch2_assignment,ch4_assignment,ch4_acquisition_setting,identity_status,metadata_evidence,ch2_morphology,ch4_morphology,visibility_and_deformation,reference_assessment,ch2_median_raw_adjacent_pearson,ch4_median_raw_adjacent_pearson
+```
+
+### `05_motion_correction/Landmark_QC/UC01_acquisition_times.csv`
+
+```text
+t,native_frame_id,native_acquisition_timestamp,native_offset_s,interval_s,ome_ch2_offset_s,ome_ch4_offset_s,native_minus_ome_ch4_s,native_pixel_mapping_verified
+```
+
+### `07_tracking/LC01_trackability_QC/LC01_native_time.csv`
+
+```text
+t,native_offset_s,native_frame_id,native_timestamp,payload_verified_in_audit,ch2_payload_bytes,ch4_payload_bytes
+```
+
+### `04_raw_QC/Channel_intensity/plane_statistics.csv`
+
+```text
+movie_id,channel,z,t,min,max,mean,median,pct_at_uint16_max,significant_bits,pct_at_significant_ceiling,display_low,display_high
+```
+
+### `04_raw_QC/Channel_intensity/temporal_quality.csv`
+
+```text
+movie_id,channel,z,t,min,max,mean,sd,pct_zero,pct_at_4095,pearson_to_previous_same_z
+```
+
+## Detection and reviewed identity
+
+### `Eos_Enumeration_9A/UC01_LoG.csv`
+
+```text
+t,space,radius_px,x_px,y_px,log_quality
+```
+
+### `Eos_Enumeration_9A/Eos_per_frame.csv`
+
+```text
+movie,t,native_timestamp,elapsed_s,radius_px,response_threshold,usable_for_enumeration,frame_qc,raw_candidate_Eos_screened,candidate_Eos,candidate_minus5_response,candidate_plus5_response,crowded_candidates,linked_from_previous,CH4_fit_patches,CH4_heldout_patches,local_supported_links
+```
+
+### `Eos_Enumeration_9A/Eos_identity_observations.csv`
+
+```text
+movie,track_id,t,native_timestamp,elapsed_s,x_px,y_px,LoG_response,profile_area_px,contrast,edge_profile,crowded_profile,footprint_clipped,link_mode,match_score,prediction_error_px,local_fit_sites,local_heldout_sites,local_heldout_median_residual_px,CH4_dx_px,CH4_dy_px,tissue_supported_incoming_link
+```
+
+### `Eos_Enumeration_9A/Eos_identity_tracks.csv`
+
+```text
+movie,track_id,first_t,last_t,observations,first_native_timestamp,last_native_timestamp,identity_duration_s,quality,mean_link_image_score,total_tissue_supported_s,longest_contiguous_tissue_supported_s,observations_with_tissue_support,pct_observations_tissue_supported,start_status,end_status,review_outcome,confirmed_reviewed_duration_s,verified_distinct_at_anchor
+```
+
+### `Eos_Enumeration_9A/identity_review_decisions.csv`
+
+```text
+track_id,identity_status,accepted_start_t,accepted_end_t,note
+```
+
+### `Eos_Enumeration_9A/Eos_reviewed_identity_clips.csv`
+
+```text
+movie,track_id,review_anchor_t,co_visible_unique_at_anchor,start_t,end_t,observations,identity_duration_s,total_tissue_supported_s,longest_contiguous_tissue_supported_s,observations_with_tissue_support,pct_observations_tissue_supported,review_note
+```
+
+### `Eos_Enumeration_9A/Eos_track_duration_summary.csv`
+
+```text
+movie,threshold_s,all_candidate_segments,automatic_high_confidence_candidate_segments,confirmed_reviewed_clips,confirmed_distinct_at_anchor
+```
+
+### `Eos_Enumeration_9A/Eos_tracking_quality.csv`
+
+```text
+movie,track_id,t,event,reason
+```
+
+## Registration
+
+### `05_motion_correction/UC01_full_series/UC01_frame_quality.csv`
+
+```text
+original_t,native_offset_s,valid_landmarks,raw_median_px,raw_p90_px,raw_max_px,rigid_median_px,rigid_p90_px,rigid_max_px,local_median_px,local_p90_px,local_max_px,median_local_deformation_px,max_local_deformation_px,max_gradient,jacobian_min,jacobian_max,unsupported_tissue_fraction,unsupported_fov_fraction,min_template_match_zncc,overlap_median_px,overlap_p90_px,direct_vs_window_median_px,qc_status,flags
+```
+
+### `05_motion_correction/UC01_full_series/UC01_transformation_manifest.csv`
+
+```text
+original_t,array_index_zero_based,native_offset_s,epoch_reference_t,window_anchors,local_field_file,rigid_field_file,landmark_confidence_file,qc_status
+```
+
+### `05_motion_correction/UC01_full_series/UC01_full_series_validation.csv`
+
+```text
+original_t,native_offset_s,anchor_x,anchor_y,spatially_supported,common_set,raw_dx,raw_dy,rigid_dx,rigid_dy,local_dx,local_dy,raw_error_px,rigid_error_px,local_error_px
+```
+
+### `Eos_Motility_9B/checkpoints/UC01-00101_model_qc.csv`
+
+```text
+track_id,t,end_t,lag_s,crop_px,halo_px,model,chosen_on_train,heldout_pass,geometry_pass,fit_patches,heldout_patches,local_median_px,local_p90_px,training_cv_median_px,median_forward_reverse_px,determinant,a00,a01,a10,a11,origin_x_px,origin_y_px,b_x_px,b_y_px
+```
+
+### `Eos_Motility_9B/checkpoints/UC01-00101_control_patches.csv`
+
+```text
+track_id,t,end_t,lag_s,crop_px,sites,block,start_epoch,end_epoch,offset_x_px,offset_y_px,heldout_x_px,heldout_y_px,moving_x_px,moving_y_px,error_px
+```
+
+### `Eos_Motility_9B/native_crop_coordinates.csv`
+
+```text
+track_id,t,size_px,origin_x_px,origin_y_px,native_timestamp,original_frame_id
+```
+
+### `Eos_Motility_9B/Eos_cellcentric_trajectories.csv`
+
+```text
+track_id,t,native_timestamp,elapsed_s,native_x_px,native_y_px,identity_confidence,epoch_reference_t,local_reference_state,local_x_px,local_y_px,reference_relative_x_um,reference_relative_y_um,reference_heldout_p90_px,incoming_heldout_sites,CH2_centroid_uncertainty_px,native_footprint_area_um2,native_footprint_aspect_ratio,native_footprint_circularity,adjacent_outcome,tissue_relative_dx_px,tissue_relative_dy_px,tissue_relative_um,apparent_endpoint_speed_um_s,apparent_image_angle_deg,combined_tolerance_um
+```
+
+## Uncertainty and outputs
+
+### `08_quantification/UC01_measurement_error_calibration.csv`
+
+```text
+stratum,level,metric,observations,temporal_blocks,distinct_spatial_sites,median_px,p90_px,p95_px,median_um,p90_um,p95_um,median_block_p95_px,max_block_p95_px
+```
+
+### `08_quantification/UC01_block_uncertainty_sensitivity.csv`
+
+```text
+event,control_stratum,residual_metric,analysis,omitted_or_single_block,observations,blocks,frame_pairs,distinct_sites,adequate_for_block_envelope,median_px,p90_px,p95_px,p95_um
+```
+
+### `Motility_Analysis_v2/lag_eligibility_and_MSD.csv`
+
+```text
+lag_s,eligible_identity_tracks,eligible_intervals,matched_tracks,matched_intervals,screening_exceedances,pooled_control_intervals,apparent_msd_um2
+```
+
+### `Eos_Motility_9B/Eos_multiscale_displacement.csv`
+
+```text
+track_id,t,end_t,lag_s,native_dt_s,timestamp,end_timestamp,start_epoch,end_epoch,crosses_prior_reset,native_dx_px,native_dy_px,native_displacement_um,registration_eligible,outcome,selected_crop_px,selected_method,heldout_sites,heldout_median_px,heldout_p90_px,checkpoint_disagreement_px,adjacent_chain_drift_px,crop_sensitivity_px,halo_sensitivity_px,common_whole_field_sites,paired_local_median_px,paired_whole_field_median_px,wholefield_relative_um,tissue_dx_px,tissue_dy_px,diagnostic_relative_dx_px,diagnostic_relative_dy_px,diagnostic_relative_um,center_variants,CH2_center_sensitivity_px,min_alternative_norm_px,geometric_relative_x_px,geometric_relative_y_px,log_relative_x_px,log_relative_y_px,template_relative_x_px,template_relative_y_px,weighted_relative_x_px,weighted_relative_y_px,weighted25_relative_x_px,weighted25_relative_y_px,weighted55_relative_x_px,weighted55_relative_y_px,local_matched_intervals,local_matched_patches,disjoint_control_intervals,matched_tissue_p95_px,disjoint_tissue_p95_px,combined_tolerance_um,tissue_relative_dx_px,tissue_relative_dy_px,tissue_relative_um,apparent_endpoint_speed_um_s,apparent_image_angle_deg,expanded_review,post_review_evidence
+```
+
+### `Eos_Motility_9B/Eos_multiscale_uncertainty.csv`
+
+```text
+track_id,lag_s,crop_px,start_epoch,end_epoch,control_patch_residuals,distinct_intervals,temporal_start_blocks,pooled_p95_px,max_leave_one_start_block_out_p95_px
+```
+
+### `Eos_Motility_9B/Eos_motility_metrics.csv`
+
+```text
+track_id,lag_s,eligible_intervals,calibrated_intervals,representative_start_t,representative_end_t,representative_duration_s,representative_apparent_net_um,representative_uncertainty_um,representative_apparent_speed_um_s,representative_outcome,median_apparent_net_um,median_combined_tolerance_um,biological_speed_status,path_length_status,directionality_status,persistence_status,turning_status,MSD_status,expanded_envelope_exceedances,preliminary_body_motion_windows,shape_ambiguous_exceedances
+```
+
+### `Eos_Motility_9B/short_interval_candidate_sensitivity.csv`
+
+```text
+track_id,t,end_t,lag_s,actual_dt_s,relative_um,initial_envelope_um,expanded_envelope_um,decorrelated_control_windows,alternate_ZNCC_landmarks,alternate_ZNCC_center_distance_um,alternate_model_count,max_model_vector_difference_px,CH2_center_sensitivity_px,footprint_first_um2,footprint_last_um2,CH2_template_NCC,outcome
+```
+
+### `Task10_Eos_Motility/candidate_event_summary.csv`
+
+```text
+track_id,t,end_t,start_timestamp,end_timestamp,dt_s,tissue_relative_x_um_image_right,tissue_relative_y_um_image_up,apparent_displacement_um,expanded_tolerance_um,apparent_endpoint_rate_um_s,image_coordinate_angle_deg,repeats_other_window,biological_evidence,start_projected_area_um2,start_aspect_ratio,start_circularity,start_major_axis_deg_axial,start_native_CH2_mean_above_background,start_native_CH2_total_above_background,start_archived_center_sensitivity_px,end_projected_area_um2,end_aspect_ratio,end_circularity,end_major_axis_deg_axial,end_native_CH2_mean_above_background,end_native_CH2_total_above_background,end_archived_center_sensitivity_px
+```
+
+### `Task10_Eos_Motility/native_morphology_and_intensity.csv`
+
+```text
+track_id,t,native_timestamp,morphology_eligible,nearest_other_native_detection_px,status,projected_area_um2,aspect_ratio,circularity,major_axis_deg_axial,native_CH2_background,native_CH2_mean_above_background,native_CH2_total_above_background,native_CH2_peak_above_background,archived_center_sensitivity_px
+```
+
+### `Task10_Eos_Motility/Eos_preliminary_motility_summary.csv`
+
+```text
+track_id,lag_s,identity_duration_s,local_supported_time_s,longest_continuous_local_support_s,identity_eligible_intervals,registration_eligible_intervals,matched_intervals,target_disjoint_control_ge3,uncertainty_evidence,matched_intervals_unresolved,preliminary_windows,fixed_cohort_all_five,fixed_start_count,nominal_duration_status,all_median_apparent_displacement_um,all_median_tolerance_um,all_median_apparent_endpoint_rate_um_s,all_median_actual_elapsed_s,all_apparent_displacement_p10_um,all_apparent_displacement_p90_um,fixed_starts_median_apparent_displacement_um,fixed_starts_median_tolerance_um,fixed_starts_median_apparent_endpoint_rate_um_s,fixed_starts_median_actual_elapsed_s,fixed_starts_apparent_displacement_p10_um,fixed_starts_apparent_displacement_p90_um
+```
+
+### `Task11_Eos_All33/Eos_all33_cell_summary.csv`
+
+```text
+movie,tissue_region,track_id,anchor_t,verified_first_t,verified_last_t,verified_identity_duration_s,adjacent_CH4_supported_duration_s,longest_continuous_tissue_supported_duration_s,identity_eligible_intervals,registration_eligible_intervals,calibrated_intervals,calibrated_with_3_target_disjoint_controls,max_validated_tissue_endpoint_duration_s,max_matched_observation_duration_s,max_matched_with_3_target_disjoint_controls_s,preliminary_movement_windows,qualified_morphology_frames,evidence_class,median_projected_area_um2,median_aspect_ratio,median_circularity,median_native_CH2_mean_above_background,median_native_CH2_total_above_background,median_archived_center_sensitivity_px,axial_mean_major_axis_deg,axial_orientation_resultant,lag_3s_tissue_intervals,lag_3s_calibrated_intervals,lag_3s_median_apparent_displacement_um,lag_3s_median_combined_tolerance_um,lag_3s_median_endpoint_rate_um_s,lag_6s_tissue_intervals,lag_6s_calibrated_intervals,lag_6s_median_apparent_displacement_um,lag_6s_median_combined_tolerance_um,lag_6s_median_endpoint_rate_um_s,lag_15s_tissue_intervals,lag_15s_calibrated_intervals,lag_15s_median_apparent_displacement_um,lag_15s_median_combined_tolerance_um,lag_15s_median_endpoint_rate_um_s,lag_30s_tissue_intervals,lag_30s_calibrated_intervals,lag_30s_median_apparent_displacement_um,lag_30s_median_combined_tolerance_um,lag_30s_median_endpoint_rate_um_s,lag_45s_tissue_intervals,lag_45s_calibrated_intervals,lag_45s_median_apparent_displacement_um,lag_45s_median_combined_tolerance_um,lag_45s_median_endpoint_rate_um_s,lag_60s_tissue_intervals,lag_60s_calibrated_intervals,lag_60s_median_apparent_displacement_um,lag_60s_median_combined_tolerance_um,lag_60s_median_endpoint_rate_um_s,lag_120s_tissue_intervals,lag_120s_calibrated_intervals,lag_120s_median_apparent_displacement_um,lag_120s_median_combined_tolerance_um,lag_120s_median_endpoint_rate_um_s,lag_180s_tissue_intervals,lag_180s_calibrated_intervals,lag_180s_median_apparent_displacement_um,lag_180s_median_combined_tolerance_um,lag_180s_median_endpoint_rate_um_s,lag_240s_tissue_intervals,lag_240s_calibrated_intervals,lag_240s_median_apparent_displacement_um,lag_240s_median_combined_tolerance_um,lag_240s_median_endpoint_rate_um_s,lag_300s_tissue_intervals,lag_300s_calibrated_intervals,lag_300s_median_apparent_displacement_um,lag_300s_median_combined_tolerance_um,lag_300s_median_endpoint_rate_um_s,lag_600s_tissue_intervals,lag_600s_calibrated_intervals,lag_600s_median_apparent_displacement_um,lag_600s_median_combined_tolerance_um,lag_600s_median_endpoint_rate_um_s
+```
+
+### `Task11_Eos_All33/Cross_movie_motility_feasibility.csv`
+
+```text
+movie,tissue_region,lag_s,cohort_cells,identity_eligible_cells,identity_eligible_intervals,registration_eligible_cells,registration_eligible_intervals,matched_cells,matched_intervals,intervals_with_3_target_disjoint_controls,maximum_validated_endpoint_s,maximum_matched_endpoint_s,median_of_cell_median_apparent_um,median_of_cell_median_tolerance_um,preliminary_windows
+```
+
+### `Task11_Eos_All33/Eos_all33_multiscale_displacement.csv`
+
+```text
+track_id,t,end_t,lag_s,native_dt_s,timestamp,end_timestamp,start_epoch,end_epoch,crosses_prior_reset,native_dx_px,native_dy_px,native_displacement_um,registration_eligible,outcome,selected_crop_px,selected_method,heldout_sites,heldout_median_px,heldout_p90_px,checkpoint_disagreement_px,adjacent_chain_drift_px,crop_sensitivity_px,halo_sensitivity_px,common_whole_field_sites,paired_local_median_px,paired_whole_field_median_px,wholefield_relative_um,tissue_dx_px,tissue_dy_px,diagnostic_relative_dx_px,diagnostic_relative_dy_px,diagnostic_relative_um,center_variants,CH2_center_sensitivity_px,min_alternative_norm_px,geometric_relative_x_px,geometric_relative_y_px,log_relative_x_px,log_relative_y_px,template_relative_x_px,template_relative_y_px,weighted_relative_x_px,weighted_relative_y_px,weighted25_relative_x_px,weighted25_relative_y_px,weighted55_relative_x_px,weighted55_relative_y_px,local_matched_intervals,local_matched_patches,disjoint_control_intervals,matched_tissue_p95_px,disjoint_tissue_p95_px,combined_tolerance_um,tissue_relative_dx_px,tissue_relative_dy_px,tissue_relative_um,apparent_endpoint_speed_um_s,apparent_image_angle_deg,expanded_review,post_review_evidence,movie,tissue_region,apparent_vx_um_s_image_right,apparent_vy_um_s_image_up
+```
+
+### `Task11_Eos_All33/Eos_all33_morphology.csv`
+
+```text
+track_id,t,native_timestamp,morphology_eligible,nearest_other_native_detection_px,status,projected_area_um2,aspect_ratio,circularity,major_axis_deg_axial,native_CH2_background,native_CH2_mean_above_background,native_CH2_total_above_background,native_CH2_peak_above_background,archived_center_sensitivity_px,movie,tissue_region
+```
